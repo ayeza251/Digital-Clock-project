@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Hub Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="greeting-container">
+            <i id="greeting-icon" class="fas fa-sun"></i>
+            <span id="greeting-text">Good Morning</span>
+        </div>
+        <button id="theme-toggle" class="btn-toggle">
+            <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        </button>
+    </header>
+
+    <main class="clock-container">
+        <section class="main-clock">
+            <div class="date-day-year">
+                <span id="display-day">Monday</span>, 
+                <span id="display-date">01 January</span> 
+                <span id="display-year">2026</span>
+            </div>
+            <div class="time-display">
+                <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+                <span id="ampm">AM</span>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <nav class="clock-nav">
+            <button class="tab-btn active" data-tab="alarm-sec"><i class="fas fa-bell"></i> Alarm</button>
+            <button class="tab-btn" data-tab="stopwatch-sec"><i class="fas fa-stopwatch"></i> Stopwatch</button>
+            <button class="tab-btn" data-tab="timer-sec"><i class="fas fa-hourglass-half"></i> Timer</button>
+        </nav>
+
+        <div class="tab-content">
+            
+            <section id="alarm-sec" class="tab-panel active">
+                <h3>Set Alarm</h3>
+                <div class="alarm-inputs">
+                    <input type="time" id="alarm-time">
+                    <select id="alarm-sound">
+                        <option value="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg">Classic Digital</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/beeping_reminder.ogg">Modern Beep</option>
+                        <option value="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">Loud Bell</option>
+                    </select>
+                    <button id="set-alarm-btn" class="btn primary">Set</button>
+                </div>
+                <div class="active-alarms">
+                    <h4>Active Alarms</h4>
+                    <ul id="alarms-list">
+                        </ul>
+                </div>
+            </section>
+
+            <section id="stopwatch-sec" class="tab-panel">
+                <h3>Stopwatch</h3>
+                <div class="display" id="stopwatch-display">00:00:00.<span class="ms">00</span></div>
+                <div class="controls">
+                    <button id="sw-start" class="btn success"><i class="fas fa-play"></i> Start</button>
+                    <button id="sw-stop" class="btn danger" disabled><i class="fas fa-pause"></i> Stop</button>
+                    <button id="sw-reset" class="btn secondary"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+            </section>
+
+            <section id="timer-sec" class="tab-panel">
+                <h3>Countdown Timer</h3>
+                <div class="timer-inputs">
+                    <input type="number" id="tm-hours" min="0" max="23" placeholder="HH">
+                    <input type="number" id="tm-mins" min="0" max="59" placeholder="MM">
+                    <input type="number" id="tm-secs" min="0" max="59" placeholder="SS">
+                </div>
+                <div class="display" id="timer-display">00:00:00</div>
+                <div class="controls">
+                    <button id="tm-start" class="btn success"><i class="fas fa-play"></i> Start</button>
+                    <button id="tm-stop" class="btn danger" disabled><i class="fas fa-pause"></i> Stop</button>
+                    <button id="tm-reset" class="btn secondary"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <audio id="alarm-audio" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

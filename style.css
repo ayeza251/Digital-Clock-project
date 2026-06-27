@@ -1,0 +1,241 @@
+/* Premium Variables for Themes */
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --accent-color: #38bdf8;
+    --border-color: #334155;
+    --btn-success: #10b981;
+    --btn-danger: #ef4444;
+}
+
+[data-theme="light"] {
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --accent-color: #0284c7;
+    --border-color: #cbd5e1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.greeting-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.btn-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.clock-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+}
+
+.main-clock {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.date-day-year {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.time-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-display span#ampm {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-left: 5px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 20px 0;
+}
+
+/* Tabs Navigation */
+.clock-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    opacity: 0.6;
+}
+
+.tab-btn.active {
+    border-bottom: 2px solid var(--accent-color);
+    opacity: 1;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Tab Panels */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Reusable Controls & Inputs */
+.display {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 20px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.display .ms {
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+}
+
+.btn.primary { background-color: var(--accent-color); }
+.btn.success { background-color: var(--btn-success); }
+.btn.danger { background-color: var(--btn-danger); }
+.btn.secondary { background-color: #64748b; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Inputs styling */
+.alarm-inputs, .timer-inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    flex: 1;
+    padding: 10px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Alarm List */
+.active-alarms {
+    margin-top: 20px;
+}
+
+.active-alarms h4 {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+#alarms-list {
+    list-style: none;
+}
+
+#alarms-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.delete-alarm {
+    background: transparent;
+    border: none;
+    color: var(--btn-danger);
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
